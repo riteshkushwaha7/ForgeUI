@@ -11,9 +11,9 @@ ForgeUI is an intelligent **AI-powered application builder** that converts natur
 
 ---
 
-## ✨ What Makes Astra AI Different?
+## ✨ What Makes ForgeUI AI Different?
 
-Unlike traditional no-code builders, Astra AI understands **intent**, not just templates. It generates complete, working applications with:
+Unlike traditional no-code builders, ForgeUI AI understands **intent**, not just templates. It generates complete, working applications with:
 
 - **Real-time code generation** using Sandpack
 - **Interactive AI chat** for iterative refinement
@@ -24,7 +24,7 @@ Unlike traditional no-code builders, Astra AI understands **intent**, not just t
 - **Instant deployment** capabilities
 - **Token-based usage** system
 
-Simply describe what you want to build, and Astra AI handles the rest — from component architecture to styling, interactions, and state management.
+Simply describe what you want to build, and ForgeUI AI handles the rest — from component architecture to styling, interactions, and state management.
 
 ---
 
@@ -139,8 +139,9 @@ Convex account
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/priyyannshhu/astra-ai.git
-cd astra-ai
+git clone https://github.com/riteshkushwaha7/ForgeUI.git
+
+cd Forgeui
 ```
 
 ### 2. Install Dependencies
@@ -180,7 +181,7 @@ NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_paypal_client_id
 1. Go to [GitHub Developer Settings](https://github.com/settings/developers)
 2. Click "New OAuth App"
 3. Fill in the details:
-   - **Application name**: Astra AI
+   - **Application name**: ForgeUI AI
    - **Homepage URL**: `http://localhost:3000`
    - **Authorization callback URL**: `http://localhost:3000/api/auth/github/callback`
 4. Copy the Client ID and Client Secret to your `.env.local`
@@ -206,7 +207,7 @@ This will:
 npm run dev
 ```
 
-Visit `http://localhost:3000` to see Astra AI in action.
+Visit `http://localhost:3000` to see ForgeUI AI in action.
 
 ### 7. Build for Production
 
@@ -240,7 +241,7 @@ npm start
 
 4. **⚡ Workspace Creation**
    - Submit your prompt (enhanced or original)
-   - Astra AI creates a dedicated workspace
+   - ForgeUI AI creates a dedicated workspace
    - Automatically redirected to `/workspace/[id]`
 
 5. **💻 Development Environment**
@@ -325,7 +326,7 @@ storage persistence. Include smooth animations and a clean UI."
 
 ### File Structure
 ```
-astra-ai/
+forgeui/
 ├── app/                          # Next.js 15 App Router
 │   ├── api/                      # API routes
 │   │   ├── ai-chat/              # Chat AI endpoint
@@ -656,7 +657,7 @@ Special thanks to the amazing open-source community:
 
 If you encounter issues or have questions:
 
-1. Check existing [GitHub Issues](https://github.com/priyyannshhu/astra-ai/issues)
+1. Check existing [GitHub Issues](https://github.com/riteshkushwaha/forgeui/issues)
 2. Open a new issue with detailed information
 3. Provide reproduction steps and screenshots
 4. For GitHub integration issues, check OAuth configuration
@@ -685,7 +686,7 @@ If you encounter issues or have questions:
 
 <div align="center">
 
-### ⭐ Star this repository if Astra AI helps you build faster!
+### ⭐ Star this repository if ForgeUI AI helps you build faster!
 
 **Built with 💜 by developers, for developers**
 
@@ -693,9 +694,5 @@ If you encounter issues or have questions:
 
 ---
 
-**[Live Demo](https://astra-aii.vercel.app)** • **[Documentation](#)** • **[Changelog](#)**
-
-[![GitHub stars](https://img.shields.io/github/stars/priyyannshhu/astra-ai?style=social)](https://github.com/priyyannshhu/astra-ai)
-[![GitHub forks](https://img.shields.io/github/forks/priyyannshhu/astra-ai?style=social)](https://github.com/priyyannshhu/astra-ai)
 
 </div>
