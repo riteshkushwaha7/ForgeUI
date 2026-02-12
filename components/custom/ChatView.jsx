@@ -5,7 +5,6 @@ import React, { useState, useEffect, useContext } from "react";
 import { api } from "@/convex/_generated/api";
 import { MessagesContext } from "@/context/MessagesContext";
 import Colors from "@/data/Colors";
-import { UserDetailContext } from "@/context/UserDetailContext";
 import Image from "next/image";
 import { ArrowRight, Link, Loader2Icon, Bot, AlertCircle } from "lucide-react";
 import Lookup from "@/data/Lookup";
@@ -17,7 +16,6 @@ import ReactMarkdown from "react-markdown";
 function ChatView() {
   const { id } = useParams();
   const convex = useConvex();
-  const { userDetail, setUserDetail } = useContext(UserDetailContext);
   const { messages, setMessages } = useContext(MessagesContext);
   const [userInput, setUserInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -123,7 +121,7 @@ function ChatView() {
                     </div>
                   </div>
                   <Image
-                    src={userDetail?.picture}
+                    src="/user.png"
                     alt="userImage"
                     width={35}
                     height={35}
@@ -137,7 +135,7 @@ function ChatView() {
                   </div>
                   <div className="flex-1 prose prose-invert prose-sm max-w-none">
                     <div className="font-semibold text-purple-600 mb-1 not-prose">
-                      Astra AI
+                      ForgeUI
                     </div>
                     <ReactMarkdown
                       components={{

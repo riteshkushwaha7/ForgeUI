@@ -9,7 +9,7 @@ import {
 import Lookup from "@/data/Lookup";
 import axios from "axios";
 import { MessagesContext } from "@/context/MessagesContext";
-import { UserDetailContext } from "@/context/UserDetailContext";
+// import { UserDetailContext } from "@/context/UserDetailContext";
 import Prompt from "@/data/Prompt";
 import { useContext } from "react";
 import { useMutation } from "convex/react";
@@ -26,7 +26,7 @@ function CodeView() {
   const [activeTab, setActiveTab] = useState("code");
   const [files, setFiles] = React.useState(Lookup?.DEFAULT_FILE);
   const { messages, setMessages } = useContext(MessagesContext);
-  const { userDetail, setUserDetail } = useContext(UserDetailContext);
+  // const { userDetail, setUserDetail } = useContext(UserDetailContext);
   const UpdateFiles = useMutation(api.workspace.UpdateFiles);
   const [loading, setLoading] = React.useState(false);
 

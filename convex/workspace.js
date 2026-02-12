@@ -5,13 +5,11 @@ import { query } from "./_generated/server";
 export const CreateWorkSpace = mutation({
   args: {
     messages: v.any(),
-    user: v.id("users"),
   },
   handler: async (ctx, args) => {
     try {
       const workspaceId = await ctx.db.insert("workspace", {
         messages: args.messages,
-        user: args.user,
       });
       console.log(workspaceId);
       return workspaceId;

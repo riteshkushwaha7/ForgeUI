@@ -1,22 +1,11 @@
 "use client";
 import Image from "next/image";
-import React, { useContext, useState } from "react";
+import React, { useContext } from "react";
 import { Button } from "@/components/ui/button";
-import { UserDetailContext } from "@/context/UserDetailContext";
 import { ActionContext } from "@/context/ActionContext";
 import Link from "next/link";
-import SignInDialog from "@/components/custom/SignInDialog";
 import { Download, Rocket, Github, ChevronLeft, Loader2 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useTransition } from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -27,21 +16,14 @@ import {
 import { Input } from "@/components/ui/input";
 
 function Header() {
-  const { userDetail, setUserDetail } = useContext(UserDetailContext);
   const { action, setAction, isLoading, error, handleAction } =
     useContext(ActionContext);
-  const [openDialog, setOpenDialog] = useState(false);
-  const [githubDialog, setGithubDialog] = useState(false);
-  const [repoName, setRepoName] = useState("astra-ai-project");
-  const [isPrivate, setIsPrivate] = useState(false);
+  const [githubDialog, setGithubDialog] = React.useState(false);
+  const [repoName, setRepoName] = React.useState("astra-ai-project");
+  const [isPrivate, setIsPrivate] = React.useState(false);
   const path = usePathname();
   const router = useRouter();
   const isWorkspace = path?.includes("workspace");
-
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    setUserDetail(null);
-  };
 
   const handleBackToHome = () => {
     router.push("/");
@@ -57,7 +39,7 @@ function Header() {
   const handleGithubClick = async () => {
     // Check for token in cookie
     const cookies = document.cookie.split(";").find((c) => c.includes("github_token"));
-    
+
     if (!cookies) {
       // Redirect to GitHub OAuth
       const clientId = process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID;
@@ -82,7 +64,7 @@ function Header() {
       await handleAction("pushToGithub", {
         repoName,
         isPrivate,
-        commitMessage: "Initial commit from Astra AI",
+        commitMessage: "Initial commit from ForgeUI",
         workspaceCode,
       });
 
@@ -102,7 +84,7 @@ function Header() {
           <Link href="/" className="flex items-center gap-3 cursor-pointer">
             <Image src="/logo.png" alt="Astra Logo" width={30} height={30} />
             <div className="flex flex-col">
-              <span className="font-semibold">Astra AI</span>
+              <span className="font-semibold">ForgeUI</span>
               <span className="text-xs font-normal text-white-400 -mt-1">
                 formerly known as MERN AI
               </span>
@@ -122,97 +104,48 @@ function Header() {
           </Button>
         )}
 
-        {/* If user not logged in → show buttons */}
-        {!userDetail?.name ? (
-          <div className="flex gap-5">
+        {/* Export, Deploy & GitHub buttons - only show on workspace pages */}
+        {isWorkspace && (
+          <div className="flex gap-3">
             <Button
-              className="text-white"
-              style={{
-                background: "linear-gradient(90deg, #3b82f6 0%, #1e40af 100%)",
-              }}
-              onClick={() => setOpenDialog(true)}
+              variant="ghost"
+              onClick={() => onActionBtn("export")}
+              className="flex items-center gap-2 cursor-pointer"
+              disabled={isLoading}
             >
-              Get Started
+              Export <Download className="w-4 h-4" />
             </Button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-3">
-            {/* Export, Deploy & GitHub buttons - only show on workspace pages */}
-            {isWorkspace && (
-              <div className="flex gap-3">
-                <Button
-                  variant="ghost"
-                  onClick={() => onActionBtn("export")}
-                  className="flex items-center gap-2 cursor-pointer"
-                  disabled={isLoading}
-                >
-                  Export <Download className="w-4 h-4" />
-                </Button>
-                <Button
-                  onClick={() => onActionBtn("deploy")}
-                  className="text-white flex items-center gap-2"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #3b82f6 0%, #1e40af 100%)",
-                  }}
-                  disabled={isLoading}
-                >
-                  Deploy <Rocket className="w-4 h-4" />
-                </Button>
-                <Button
-                  onClick={handleGithubClick}
-                  className="text-white flex items-center gap-2"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #6366f1 0%, #4f46e5 100%)",
-                  }}
-                  disabled={isLoading}
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Pushing...
-                    </>
-                  ) : (
-                    <>
-                      Push to Github <Github className="w-4 h-4" />
-                    </>
-                  )}
-                </Button>
-              </div>
-            )}
-
-            {/* Profile dropdown - Icon only on workspace, full profile elsewhere */}
-            <DropdownMenu>
-              <DropdownMenuTrigger className="focus:outline-none">
-                <div className="flex items-center gap-2 cursor-pointer">
-                  <Image
-                    src={userDetail?.picture || "/default-avatar.png"}
-                    alt={userDetail?.name}
-                    width={35}
-                    height={35}
-                    className="rounded-full"
-                  />
-                  {!isWorkspace && (
-                    <span className="font-xs">{userDetail?.name}</span>
-                  )}
-                </div>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem disabled>
-                  {userDetail?.email}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={handleLogout}
-                  className="text-red-500"
-                >
-                  Log out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button
+              onClick={() => onActionBtn("deploy")}
+              className="text-white flex items-center gap-2"
+              style={{
+                background:
+                  "linear-gradient(90deg, #3b82f6 0%, #1e40af 100%)",
+              }}
+              disabled={isLoading}
+            >
+              Deploy <Rocket className="w-4 h-4" />
+            </Button>
+            <Button
+              onClick={handleGithubClick}
+              className="text-white flex items-center gap-2"
+              style={{
+                background:
+                  "linear-gradient(90deg, #6366f1 0%, #4f46e5 100%)",
+              }}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Pushing...
+                </>
+              ) : (
+                <>
+                  Push to Github <Github className="w-4 h-4" />
+                </>
+              )}
+            </Button>
           </div>
         )}
       </div>
@@ -279,12 +212,6 @@ function Header() {
           </div>
         </DialogContent>
       </Dialog>
-
-      {/* SignInDialog */}
-      <SignInDialog
-        openDialog={openDialog}
-        closeDialog={(v) => setOpenDialog(v)}
-      />
     </>
   );
 }

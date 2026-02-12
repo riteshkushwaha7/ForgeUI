@@ -1,8 +1,8 @@
-# 🪐 Astra AI
+# 🪐 ForgeUI
 
 > **"Transform ideas into production-ready apps — instantly."**
 
-Astra AI is an intelligent **AI-powered application builder** that converts natural language descriptions into fully functional, interactive web applications. Built with **Next.js 15**, **React 19**, and powered by **Google Gemini AI**, Astra AI eliminates the complexity of traditional development workflows.
+ForgeUI is an intelligent **AI-powered application builder** that converts natural language descriptions into fully functional, interactive web applications. Built with **Next.js 15**, **React 19**, and powered by **Google Gemini AI**, ForgeUI eliminates the complexity of traditional development workflows.
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.1-blue?style=flat&logo=react)](https://reactjs.org/)
@@ -628,11 +628,11 @@ For licensing inquiries, contact the author.
 
 ## 👨‍💻 Author
 
-**Priyanshu Vishwakarma**  
+**Ritesh Kushwaha**
 Full Stack Developer | AI Enthusiast
 
-- 🔗 [GitHub](https://github.com/priyyannshhu)
-- 💼 [Portfolio](https://priyanshu-v.vercel.app/)
+- 🔗 [GitHub](https://github.com/riteshkushwaha)
+- 💼 [Portfolio](https://riteshkushwaha.vercel.app/)
 - 📧 Contact via GitHub
 
 ---
